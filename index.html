@@ -602,6 +602,14 @@
             display: none; background: #fff; color: #333; border-radius: 8px; padding: 22px 26px;
             max-width: 85vw; text-align: center; font-size: 14px; line-height: 1.4;
         }
+
+        /* Green tee yardages (display only - no calculations use this column) */
+        .scorecard-table th.yards-green, .scorecard-table td.yards-green {
+            background: #66bb6a !important; color: #04200a !important;
+            font-weight: bold; text-align: center; font-size: 14px;
+        }
+        .scorecard-table .out-row td.yards-green, .scorecard-table .in-row td.yards-green,
+        .scorecard-table .totals-row td.yards-green { background: #4caf50 !important; }
     </style>
 </head>
 <body>
@@ -742,7 +750,7 @@
                     <th id="headerB">Player B</th>
                     <th id="headerC">Player C</th>
                     <th id="headerD">Player D</th>
-                    <th class="wlh-col">W/L/H<br>Pts</th>
+                    <th class="wlh-col yards-green">Green<br>Yards</th>
                     <th class="yards-red">Red<br>Yards</th>
                     <th class="par-red">Par</th>
                     <th class="si-red">SI</th>
@@ -760,7 +768,7 @@
                     <td id="outB">-</td>
                     <td id="outC">-</td>
                     <td id="outD">-</td>
-                    <td></td>
+                    <td class="wlh-col yards-green">2699</td>
                     <td class="yards-red" id="outRed">2799</td>
                     <td class="par-red" id="outParRed">36</td>
                     <td></td>
@@ -788,7 +796,7 @@
                     <td id="inB">-</td>
                     <td id="inC">-</td>
                     <td id="inD">-</td>
-                    <td></td>
+                    <td class="wlh-col yards-green">2802</td>
                     <td class="yards-red" id="inRed">2733</td>
                     <td class="par-red" id="inParRed">36</td>
                     <td></td>
@@ -803,7 +811,7 @@
                     <td id="totalOutB">-</td>
                     <td id="totalOutC">-</td>
                     <td id="totalOutD">-</td>
-                    <td></td>
+                    <td class="wlh-col yards-green">2699</td>
                     <td class="yards-red" id="totalRedOut">2799</td>
                     <td class="par-red" id="totalParRedOut">36</td>
                     <td></td>
@@ -818,7 +826,7 @@
                     <td id="totalB">-</td>
                     <td id="totalC">-</td>
                     <td id="totalD">-</td>
-                    <td></td>
+                    <td class="wlh-col yards-green">5501</td>
                     <td class="yards-red" id="totalRed">5532</td>
                     <td class="par-red" id="totalParRed">72</td>
                     <td></td>
@@ -1153,6 +1161,34 @@ const a0_0x1d1115=a0_0x347f;(function(_0x11dbce,_0x130fea){const _0x1aa23a=a0_0x
             finally { st.remove(); }
         };
     }
+})();
+</script>
+<script>
+/* Fill the Green Yards column (display only) */
+(function () {
+    var GREEN = {1:254,2:168,3:360,4:296,5:334,6:395,7:472,8:114,9:306,
+                 10:319,11:313,12:406,13:365,14:142,15:335,16:444,17:116,18:362};
+    function fill() {
+        ['frontNine', 'backNine'].forEach(function (id) {
+            var body = document.getElementById(id);
+            if (!body) return;
+            body.querySelectorAll('tr').forEach(function (tr) {
+                var h = tr.querySelector('.hole-num'), c = tr.querySelector('td.wlh-col');
+                if (!h || !c) return;
+                var v = GREEN[parseInt(h.textContent, 10)];
+                if (v !== undefined && c.textContent !== String(v)) {
+                    c.textContent = v;
+                    c.classList.add('yards-green');
+                }
+            });
+        });
+    }
+    fill();
+    var mo = new MutationObserver(fill);
+    ['frontNine', 'backNine'].forEach(function (id) {
+        var b = document.getElementById(id);
+        if (b) mo.observe(b, { childList: true, subtree: true });
+    });
 })();
 </script>
 </body>
